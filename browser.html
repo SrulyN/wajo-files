@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Browser</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#f2f4f8; color:#16181d; }
+header { position:sticky; top:0; z-index:5; background:#ffffff; border-bottom:1px solid #dcdfe6; padding:8px; }
+header form { display:flex; gap:6px; max-width:760px; margin:0 auto; }
+#q { flex:1; min-width:0; padding:11px 12px; font-size:16px; border:1px solid #b9bfc9; border-radius:10px; background:#fff; }
+button { padding:10px 14px; font-size:16px; border:0; border-radius:10px; background:#1a5cb8; color:#fff; cursor:pointer; }
+button:active { opacity:.8; }
+button.ghost { background:#e6e8ee; color:#16181d; }
+main { padding:12px 12px 40px; max-width:760px; margin:0 auto; }
+.card { background:#fff; border:1px solid #e2e5ec; border-radius:12px; padding:14px 16px; margin-bottom:12px; overflow-wrap:break-word; }
+.status { color:#5a6270; font-size:13px; margin-bottom:8px; }
+h1 { font-size:22px; margin:6px 0 10px; }
+h2 { font-size:18px; margin:14px 0 6px; }
+h3 { font-size:15px; margin:12px 0 4px; }
+p { margin:8px 0; line-height:1.55; }
+.li { margin:4px 0 4px 4px; }
+blockquote { margin:8px 0; padding:6px 12px; border-left:3px solid #1a5cb8; color:#3c4350; }
+hr { border:0; border-top:1px solid #e2e5ec; margin:14px 0; }
+ol.links { list-style:none; padding:0; margin:8px 0 0; }
+ol.links li { margin:0; }
+a.numlink { display:block; padding:9px 11px; margin:5px 0; background:#edf3fc; border:1px solid #d7e3f7; border-radius:10px; text-decoration:none; color:#1450a8; font-size:14.5px; line-height:1.4; }
+a.numlink b { color:#8b93a0; font-weight:600; margin-right:4px; }
+.err { color:#a33; }
+.openreal { display:inline-block; margin-top:10px; font-size:13px; color:#5a6270; }
+mark { background:#fff3bf; }
+</style>
+</head>
+<body>
+<header>
+<form id="f" autocomplete="off">
+<button type="button" class="ghost" id="back" aria-label="Back">&#8592;</button>
+<input id="q" type="search" inputmode="url" enterkeyhint="go" placeholder="type an address or search">
+<button type="submit">Go</button>
+</form>
+</header>
+<main id="out">
+<div class="card">
+<h1>Ready.</h1>
+<p>Type an address above (like wikipedia.org) or a search, and tap Go.</p>
+<p>Pages come back as clean text. Links show up numbered: tap one, or type its number in the bar and Go.</p>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var PROXIES = [
+  { make: function(u){ return "https://r.jina.ai/" + u; }, kind: "md" },
+  { make: function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }, kind: "html" },
+  { make: function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); }, kind: "html" }
+];
+var out = document.getElementById("out");
+var q = document.getElementById("q");
+var links = [];
+var hist = [];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function host(u){ u = String(u).replace(/^https?:\/\//i,""); return u.split("/")[0].replace(/^www\./i,""); }
+
+function normalize(v){
+  v = (v || "").trim();
+  if(!v) return null;
+  if(/^\d+$/.test(v)){
+    var n = parseInt(v,10);
+    return (n >= 1 && n <= links.length) ? links[n-1].href : null;
+  }
+  if(/^https?:\/\//i.test(v)) return v;
+  if(/^[a-z0-9.-]+\.[a-z]{2,}([\/?#].*)?$/i.test(v)) return "https://" + v;
+  return "https://lite.duckduckgo.com/lite/?q=" + encodeURIComponent(v);
+}
+
+function setStatus(msg, err){
+  out.innerHTML = '<div class="card"><div class="status' + (err ? " err" : "") + '">' + esc(msg) + "</div></div>";
+}
+
+function fetchVia(url){
+  var i = 0;
+  function attempt(){
+    if(i >= PROXIES.length) return Promise.reject(new Error("all routes failed"));
+    var p = PROXIES[i++];
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = null;
+    if(ctrl) timer = setTimeout(function(){ ctrl.abort(); }, 25000);
+    return fetch(p.make(url), ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){
+        if(timer) clearTimeout(timer);
+        if(!r.ok) throw new Error("status " + r.status);
+        return r.text();
+      })
+      .then(function(text){
+        if(!text || text.length < 40) throw new Error("empty");
+        return { text: text, kind: p.kind, via: p };
+      })
+      .catch(function(e){
+        if(timer) clearTimeout(timer);
+        return attempt();
+      });
+  }
+  return attempt();
+}
+
+function cleanLabel(s){
+  return s.replace(/[*_`]+/g,"").replace(/\s+/g," ").trim();
+}
+
+function mdToHtml(md){
+  var html = "";
+  var para = [];
+  var lines = md.split("\n");
+  function flush(){ if(para.length){ html += "<p>" + para.join("<br>") + "</p>"; para = []; } }
+  for(var i=0;i<lines.length;i++){
+    var t = lines[i].replace(/\s+$/,"");
+    var tt = t.trim();
+    var m;
+    if(!tt){ flush(); continue; }
+    if((m = tt.match(/^(#{1,6})\s+(.*)$/))){
+      flush();
+      var lvl = Math.min(m[1].length + 1, 4);
+      html += "<h" + lvl + ">" + m[2] + "</h" + lvl + ">";
+      continue;
+    }
+    if(/^([-*+])\s+/.test(tt) || /^[•‣]\s*/.test(tt)){
+      flush();
+      html += '<p class="li">• ' + tt.replace(/^([-*+])\s+/,"").replace(/^[•‣]\s*/,"") + "</p>";
+      continue;
+    }
+    if(/^\d+\.\s+/.test(tt)){ flush(); html += '<p class="li">' + tt + "</p>"; continue; }
+    if(/^>\s?/.test(tt)){ flush(); html += "<blockquote>" + tt.replace(/^>\s?/,"") + "</blockquote>"; continue; }
+    if(/^(-{3,}|\*{3,}|_{3,})$/.test(tt)){ flush(); html += "<hr>"; continue; }
+    para.push(tt);
+  }
+  flush();
+  return html;
+}
+
+function processMarkdown(md){
+  md = md.replace(/^Title:\s*(.*)$/mi, function(m,t){ return "\n@@TITLE@@" + t.trim() + "@@/TITLE@@\n"; });
+  md = md.replace(/^URL Source:.*$/mi, "").replace(/^Published Time:.*$/mi, "").replace(/^Warning:.*$/mi, "").replace(/^Markdown Content:\s*$/mi, "");
+  var title = "";
+  var tm = md.match(/@@TITLE@@([\s\S]*?)@@\/TITLE@@/);
+  if(tm){ title = tm[1].trim(); md = md.replace(tm[0], ""); }
+  md = md.replace(/!\[[^\]]*\]\([^)]*\)/g, "");
+  var found = [];
+  var seen = {};
+  md = md.replace(/\[([^\]]*)\]\(\s*([^)\s]+)[^)]*\)/g, function(m, label, href){
+    if(/^(javascript:|#|data:)/i.test(href)) return label;
+    if(/^<</.test(href) || />>$/.test(href)) return label;
+    label = cleanLabel(label) || host(href);
+    if(!seen[href]){ seen[href] = found.length + 1; found.push({ href: href, label: label }); }
+    var idx = seen[href];
+    return label + " [" + idx + "]";
+  });
+  md = md.replace(/^Markdown Content:\s*\n?/i, "");
+  return { title: title, body: mdToHtml(esc(md)), links: found.slice(0, 80), more: Math.max(0, found.length - 80) };
+}
+
+function processHtml(raw, baseUrl){
+  var doc = new DOMParser().parseFromString(raw, "text/html");
+  var kill = doc.querySelectorAll("script,style,noscript,svg,iframe,form,nav,header,footer,aside,button,input,select,textarea,link,meta");
+  for(var k=0;k<kill.length;k++){ if(kill[k].parentNode) kill[k].parentNode.removeChild(kill[k]); }
+  var main = doc.querySelector("main") || doc.querySelector("article") || doc.body;
+  var title = doc.querySelector("title") ? doc.querySelector("title").textContent.trim() : "";
+  var md = [];
+  var els = main ? main.querySelectorAll("h1,h2,h3,h4,p,li,blockquote,pre,dd,dt,caption,figcaption,td,th") : [];
+  var last = "";
+  for(var i=0;i<els.length;i++){
+    var t = (els[i].textContent || "").replace(/\s+/g," ").trim();
+    if(!t || t === last) continue;
+    var tag = els[i].tagName.toLowerCase();
+    if(tag === "h1" || tag === "h2") md.push("## " + t);
+    else if(tag === "h3" || tag === "h4") md.push("### " + t);
+    else if(tag === "li") md.push("- " + t);
+    else md.push(t);
+    last = t;
+  }
+  if(!md.length && main){
+    var bt = (main.textContent || "").replace(/\s+/g," ").trim();
+    if(bt) md.push(bt);
+  }
+  var found = [];
+  var seen = {};
+  if(main){
+    var as = main.querySelectorAll("a[href]");
+    for(var j=0;j<as.length && found.length < 80;j++){
+      var href = as[j].getAttribute("href") || "";
+      if(!href || /^(javascript:|#|data:)/i.test(href)) continue;
+      try { href = new URL(href, baseUrl).href; } catch(e) { continue; }
+      var label = (as[j].textContent || "").replace(/\s+/g," ").trim() || host(href);
+      if(!seen[href]){ seen[href] = true; found.push({ href: href, label: cleanLabel(label) }); }
+    }
+  }
+  return { title: title, body: mdToHtml(esc(md.join("\n\n"))), links: found, more: 0 };
+}
+
+function show(url, parsed, via){
+  links = parsed.links;
+  var html = '<div class="card"><div class="status">reading: ' + esc(host(url)) + (parsed.title ? " &#183; " + esc(parsed.title) : "") + "</div>";
+  if(parsed.title) html += "<h1>" + esc(parsed.title) + "</h1>";
+  html += parsed.body;
+  if(links.length){
+    html += "<h2>Links on this page</h2><ol class='links'>";
+    for(var i=0;i<links.length;i++){
+      html += '<li><a class="numlink" href="#" data-i="' + i + '"><b>[' + (i+1) + "]</b>" + esc(links[i].label) + "</a></li>";
+    }
+    html += "</ol>";
+    if(parsed.more) html += '<p class="status">' + parsed.more + " more links not listed</p>";
+  }
+  html += '<a class="openreal" href="' + esc(url) + '" target="_blank" rel="noopener">open the real page &#8599;</a></div>';
+  var scrollY = window.scrollY;
+  out.innerHTML = html;
+  var as = out.querySelectorAll("a.numlink");
+  for(var j=0;j<as.length;j++){
+    (function(el){
+      el.addEventListener("click", function(ev){
+        ev.preventDefault();
+        var idx = parseInt(el.getAttribute("data-i"),10);
+        if(links[idx]) go(links[idx].href);
+      });
+    })(as[j]);
+  }
+  q.value = url;
+  if(scrollY > 60) window.scrollTo(0,0);
+}
+
+var busy = false;
+function go(target){
+  var url = normalize(target);
+  if(!url){ setStatus("type an address or a link number"); return; }
+  if(busy) return;
+  busy = true;
+  if(out.querySelector(".card")){
+    hist.push({ url: q.value, html: out.innerHTML, links: links });
+    if(hist.length > 30) hist.shift();
+  }
+  setStatus("opening " + host(url) + " ...");
+  fetchVia(url).then(function(res){
+    busy = false;
+    var parsed;
+    try {
+      parsed = (res.kind === "md") ? processMarkdown(res.text) : processHtml(res.text, url);
+    } catch(e){
+      setStatus("that page would not parse. try another address.", true);
+      return;
+    }
+    if(!parsed.body || parsed.body.replace(/<[^>]*>/g,"").trim().length < 3){
+      setStatus("came back empty. some sites block text readers; try another address.", true);
+      return;
+    }
+    show(url, parsed, res.via);
+  }).catch(function(){
+    busy = false;
+    setStatus("could not load that one. some sites block text readers. try another address or search instead.", true);
+  });
+}
+
+document.getElementById("f").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  go(q.value);
+});
+document.getElementById("back").addEventListener("click", function(){
+  if(!hist.length){ setStatus("nothing to go back to"); return; }
+  var prev = hist.pop();
+  links = prev.links;
+  out.innerHTML = prev.html;
+  q.value = prev.url;
+  var as = out.querySelectorAll("a.numlink");
+  for(var j=0;j<as.length;j++){
+    (function(el){
+      el.addEventListener("click", function(ev){
+        ev.preventDefault();
+        var idx = parseInt(el.getAttribute("data-i"),10);
+        if(links[idx]) go(links[idx].href);
+      });
+    })(as[j]);
+  }
+  window.scrollTo(0,0);
+});
+
+var startUrl = null;
+try {
+  var usp = new URLSearchParams(location.search);
+  startUrl = usp.get("url");
+  if(!startUrl && location.hash.length > 1) startUrl = decodeURIComponent(location.hash.slice(1));
+} catch(e){}
+if(startUrl) go(startUrl);
+})();
+</script>
+</body>
+</html>
