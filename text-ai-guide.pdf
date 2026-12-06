@@ -4,7 +4,7 @@
 <<
 /AcroForm 2 0 R
 /PageMode /UseNone
-/Pages 14 0 R
+/Pages 9 0 R
 /Type /Catalog
 >>
 endobj
@@ -19,7 +19,7 @@ endobj
 /Helv 4 0 R
 >>
 >>
-/Fields [ 5 0 R 20 0 R ]
+/Fields [ 5 0 R 17 0 R ]
 >>
 endobj
 3 0 obj
@@ -102,12 +102,12 @@ endstream
 endobj
 7 0 obj
 <<
-/Annots [ 5 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 20 0 R ]
-/Contents 13 0 R
+/Annots [ 5 0 R 17 0 R ]
+/Contents 8 0 R
 /MediaBox [ 0 0 612 792 ]
-/Parent 14 0 R
+/Parent 9 0 R
 /Resources <<
-/Font 15 0 R
+/Font 12 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -118,82 +118,19 @@ endobj
 endobj
 8 0 obj
 <<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057en\056wikipedia\056org\057wiki\057Main\137Page)
->>
-/Border [ 0 0 0 ]
-/Rect [ 52 386 560 401 ]
-/Subtype /Link
-/Type /Annot
->>
-endobj
-9 0 obj
-<<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057news\056google\056com)
->>
-/Border [ 0 0 0 ]
-/Rect [ 52 364 560 379 ]
-/Subtype /Link
-/Type /Annot
->>
-endobj
-10 0 obj
-<<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057wttr\056in\057Brooklyn)
->>
-/Border [ 0 0 0 ]
-/Rect [ 52 342 560 357 ]
-/Subtype /Link
-/Type /Annot
->>
-endobj
-11 0 obj
-<<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057yiddish24\056co\056il)
->>
-/Border [ 0 0 0 ]
-/Rect [ 52 320 560 335 ]
-/Subtype /Link
-/Type /Annot
->>
-endobj
-12 0 obj
-<<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057www\056reddit\056com)
->>
-/Border [ 0 0 0 ]
-/Rect [ 52 298 560 313 ]
-/Subtype /Link
-/Type /Annot
->>
-endobj
-13 0 obj
-<<
-/Length 1904
+/Length 4401
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 0 0 0 rg
-BT /F2 26 Tf 31.2 TL ET
-BT 1 0 0 1 54 712 Tm (Your browser) Tj T* ET
-BT /F1 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 680 Tm (This file is the browser. Every page you ask for lands right here.) Tj T* ET
-BT /F2 14 Tf 16.8 TL ET
-BT 1 0 0 1 54 636 Tm (Type an address, then press Go) Tj T* ET
+BT /F2 24 Tf 28.8 TL ET
+BT 1 0 0 1 54 712 Tm (Google News) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.35 .35 .35 rg
+BT 1 0 0 1 54 692 Tm (Top stories - Sunday, December 6, 2026) Tj T* ET
+0 0 0 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 54 656 Tm (Type an address, then press Go) Tj T* ET
 q
 1 0 0 1 0 0 cm
 1 w
@@ -206,53 +143,128 @@ Q
 n 436 602 70 26 re S
 BT /F2 14 Tf 16.8 TL ET
 BT 1 0 0 1 460.108 610 Tm (GO) Tj T* ET
-BT /F2 14 Tf 16.8 TL ET
-BT 1 0 0 1 54 562 Tm (How it works) Tj T* ET
-BT /F2 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 538 Tm (1. Text me an address or a search) Tj T* ET
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 70 522 Tm (Type anything into your texts to me: a website like wikipedia.org, or just what you want to find.) Tj T* ET
-BT /F2 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 497 Tm (2. Open this file again) Tj T* ET
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 70 481 Tm (I fetch the page, clean it up, and put it in this exact file. Close and reopen it to see it.) Tj T* ET
-BT /F2 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 456 Tm (3. Follow links by number) Tj T* ET
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 70 440 Tm (Every link on the page gets a number. Text me the number and the next page takes its place here.) Tj T* ET
-BT /F2 14 Tf 16.8 TL ET
-BT 1 0 0 1 54 415 Tm (Try one now) Tj T* ET
-BT /F1 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 389 Tm (1. Wikipedia - the encyclopedia) Tj T* ET
-BT /F1 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 367 Tm (2. Google News - today's headlines) Tj T* ET
-BT /F1 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 345 Tm (3. Weather - Brooklyn right now) Tj T* ET
-BT /F1 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 323 Tm (4. Yiddish 24 - news) Tj T* ET
-BT /F1 12 Tf 14.4 TL ET
-BT 1 0 0 1 54 301 Tm (5. Reddit - what people are talking about) Tj T* ET
-BT /F3 10 Tf 12 TL ET
-BT 1 0 0 1 54 70 Tm (Your guide still lives at its own copy: guide.pdf in the same place.) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 570 Tm (1. Gadi Eisenkot set to become Israel's next prime minister: Here's what to know - NPR [3:46 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 553 Tm (2. Live Updates: Chuck Schumer Vows to Fight Trump, Expand Senate Majority Before Retiring - The New York) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 541 Tm (Times [5:43 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 524 Tm (3. Pete Hegseth told some soldiers to film execution of Nidal Hasan for possible social media posts: report - The) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 512 Tm (Independent [10:51 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 495 Tm (4. F-16 crashed in the Mideast after 'incorrect targeting' by another US aircraft, military says - AP News [3:53 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 478 Tm (5. Daniel Dae Kim mourns chef fatally beaten on New York City subway - NBC News [12:14 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 461 Tm (6. Dozens injured after tornado tears through Siloam Springs, Arkansas, prompting a state of emergency - CNN) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 449 Tm ([11:23 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 432 Tm (7. The South Braces for More Tornadoes After Severe Storms Battered the Region - The New York Times [4:06) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 420 Tm (pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 403 Tm (8. Supreme Court to hear parental rights dispute involving Washington notification laws for runaway youth - CBS) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 391 Tm (News [3:41 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 374 Tm (9. Torture, imprisonment, rape: Supreme Court scrutinizes Trump deportations - USA Today [7:28 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 357 Tm (10. Gadi Eisenkot's impact on U.S.-Israel relations will be significant - NBC News [2:51 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 340 Tm (11. Houthi drone strikes iconic Riyadh tower - Al Jazeera [3:26 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 323 Tm (12. Israeli strike kills Hamas military chief in Gaza - NPR [9:55 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 306 Tm (13. Thousands flood Mexico streets in protest over election rules - Reuters [1:53 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 289 Tm (14. U.S.-Registered Government Plane Leaves Moscow After Brief Stop - The Moscow Times [1:50 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 272 Tm (15. US stock markets to launch overnight trading late Sunday - AP News [4:34 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 255 Tm (16. Blanche: Justice Department has 'absolutely' no evidence Huang, Nvidia committed crime - ABC News -) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 243 Tm (Breaking News, Latest News and Videos [3:15 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 226 Tm (17. Roscoe's House of Chicken 'n Waffles shutting down, chain announces - Los Angeles Times [3:52 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 209 Tm (18. 'Good corporate citizen': Blanche says Nvidia not targeted by probes - MS NOW [3:38 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 192 Tm (19. Apple could build an App Store for AI agents - The Verge [2:11 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 175 Tm (20. Intel confirms Hyper-Threading bug affecting 12th, 13th, 14th Gen Core and Core Ultra CPUs, no fix planned -) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 163 Tm (VideoCardz.com [9:35 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 146 Tm (21. Framework's Laptop 12 is still flawed but it's more fun with Linux - The Verge [9:00 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 129 Tm (22. James Russell Has Died. He Created the Technology Behind Compact Discs. - The New York Times [11:24) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 117 Tm (pm]) Tj T* ET
  
 
 endstream
 endobj
-14 0 obj
+9 0 obj
 <<
-/Count 1
-/Kids [ 7 0 R ]
+/Count 2
+/Kids [ 7 0 R 10 0 R ]
 /Type /Pages
 >>
 endobj
-15 0 obj
+10 0 obj
 <<
-/F1 16 0 R
-/F2 17 0 R
-/F3 18 0 R
+/Contents 11 0 R
+/MediaBox [ 0 0 612 792 ]
+/Parent 9 0 R
+/Resources <<
+/Font 12 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
-16 0 obj
+11 0 obj
+<<
+/Length 1063
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 740 Tm (23. Jesse Eisenberg Is 'Disgusted' By Former Co-Star Who He Calls an 'Utter Blowhard' - The Hollywood) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 728 Tm (Reporter [3:49 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 711 Tm (24. Marlyne Barrett dies at 48: 'Chicago Med' stars pay tribute - ABC News - Breaking News, Latest News and) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 699 Tm (Videos [4:13 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 682 Tm (25. Katy Perry's Sexual Assault Investigation Is Closed After Ruby Rose's Accusations - TMZ [4:04 pm]) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 665 Tm (26. 'SNL' host Amanda Seyfried channels 'Mean Girls' to roast Elizabeth Holmes during monologue - Page Six) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 54 653 Tm ([3:30 pm]) Tj T* ET
+BT /F3 9 Tf 10.8 TL ET
+.35 .35 .35 rg
+BT 1 0 0 1 54 70 Tm (Text me 'start' to bring the start page back. Your guide lives at its own copy: guide.pdf in the same place.) Tj T* ET
+ 
+
+endstream
+endobj
+12 0 obj
+<<
+/F1 13 0 R
+/F2 14 0 R
+/F3 15 0 R
+>>
+endobj
+13 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -261,7 +273,7 @@ endobj
 /Type /Font
 >>
 endobj
-17 0 obj
+14 0 obj
 <<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
@@ -270,7 +282,7 @@ endobj
 /Type /Font
 >>
 endobj
-18 0 obj
+15 0 obj
 <<
 /BaseFont /Helvetica-Oblique
 /Encoding /WinAnsiEncoding
@@ -279,20 +291,20 @@ endobj
 /Type /Font
 >>
 endobj
-19 0 obj
+16 0 obj
 <<
 /Author (anonymous)
-/CreationDate (D\07220261206232416\05300\04700\047)
+/CreationDate (D\07220261206232818\05300\04700\047)
 /Creator (anonymous)
 /Keywords ()
-/ModDate (D\07220261206232416\05300\04700\047)
+/ModDate (D\07220261206232818\05300\04700\047)
 /Producer (ReportLab PDF Library \055 \050opensource\051)
 /Subject (unspecified)
-/Title (Your browser)
+/Title (Google News)
 /Trapped /False
 >>
 endobj
-20 0 obj
+17 0 obj
 <<
 /Type /Annot
 /Subtype /Widget
@@ -312,35 +324,32 @@ endobj
 >>
 endobj
 xref
-0 21
+0 18
 0000000000 65535 f 
 0000000015 00000 n 
-0000000100 00000 n 
-0000000240 00000 n 
-0000001566 00000 n 
-0000001664 00000 n 
-0000001944 00000 n 
-0000002248 00000 n 
-0000002498 00000 n 
-0000002692 00000 n 
-0000002861 00000 n 
-0000003032 00000 n 
-0000003202 00000 n 
-0000003371 00000 n 
-0000005328 00000 n 
-0000005388 00000 n 
-0000005443 00000 n 
-0000005551 00000 n 
-0000005664 00000 n 
-0000005780 00000 n 
-0000006074 00000 n 
+0000000099 00000 n 
+0000000239 00000 n 
+0000001565 00000 n 
+0000001663 00000 n 
+0000001943 00000 n 
+0000002247 00000 n 
+0000002462 00000 n 
+0000006915 00000 n 
+0000006981 00000 n 
+0000007173 00000 n 
+0000008289 00000 n 
+0000008344 00000 n 
+0000008452 00000 n 
+0000008565 00000 n 
+0000008681 00000 n 
+0000008974 00000 n 
 trailer
 <<
-/Size 21
+/Size 18
 /Root 1 0 R
-/Info 19 0 R
-/ID [ <e2a9ca848cadae12716475deb140390b> <e2a9ca848cadae12716475deb140390b> ]
+/Info 16 0 R
+/ID [ <346a708f27730079233988eee73b3c1e> <346a708f27730079233988eee73b3c1e> ]
 >>
 startxref
-6358
+9258
 %%EOF
